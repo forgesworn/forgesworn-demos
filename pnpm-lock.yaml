@@ -158,8 +158,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@forgesworn/shamir-words':
-        specifier: ^1.1.0
-        version: 1.1.0
+        specifier: ^1.3.0
+        version: 1.3.0
       '@scure/bip39':
         specifier: ^2.0.1
         version: 2.0.1
@@ -538,13 +538,13 @@ packages:
   '@forgesworn/ring-sig@3.0.0':
     resolution: {integrity: sha512-LZ2fwwQ79U4BbHpggdeCZJDBwW2J/c/Zm2mIeKVO7BjOJLkZ/1nCOnlSZKPvCjRht5nMYyRaE+u/sz0pNvkYOg==}
 
-  '@forgesworn/shamir-core@1.0.3':
-    resolution: {integrity: sha512-xtq5zSWIKjJFItVl39IlwntT20EyRzcF7/RaLRPVCqyxWinQUvrR7SPCcbuxVVNFpt/scDgkqcTfSX5www0XVQ==}
-    engines: {node: '>=18'}
+  '@forgesworn/shamir-core@1.1.0':
+    resolution: {integrity: sha512-Y3FzeXYJd2QAj3M1Sdmgi+ZrjHecMv+lVLvOm27g8fYNmM7mSW0auYOrZ2VPgYisikH8G1VZ3hJRTrbsgN2rxw==}
+    engines: {node: '>=19'}
 
-  '@forgesworn/shamir-words@1.1.0':
-    resolution: {integrity: sha512-kcuvRFq092IjPt+lUxTt9AfkI616DwnC86sDynfIlRhoyZIAwVQSXq+9YiHGPDckL3+wj+u9Anv43DNpBMc+eg==}
-    engines: {node: '>=18'}
+  '@forgesworn/shamir-words@1.3.0':
+    resolution: {integrity: sha512-InVEXoUBQphNFXXvN3lW3ZPcFeaftSBzQE9QuTxXKIJftJT/i2jICqqhokyAwhrLF//6Ux6mnbsNyboPqHe0Fg==}
+    engines: {node: '>=20.19.0'}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2258,11 +2258,11 @@ snapshots:
       '@noble/curves': 2.2.0
       '@noble/hashes': 2.2.0
 
-  '@forgesworn/shamir-core@1.0.3': {}
+  '@forgesworn/shamir-core@1.1.0': {}
 
-  '@forgesworn/shamir-words@1.1.0':
+  '@forgesworn/shamir-words@1.3.0':
     dependencies:
-      '@forgesworn/shamir-core': 1.0.3
+      '@forgesworn/shamir-core': 1.1.0
       '@noble/hashes': 2.2.0
       '@scure/bip39': 2.0.1
 

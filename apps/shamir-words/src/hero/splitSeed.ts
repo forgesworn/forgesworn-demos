@@ -1,6 +1,6 @@
 import {
   splitSecret,
-  reconstructSecret,
+  reconstructSecretStrict,
   shareToWords,
   wordsToShare,
 } from "@forgesworn/shamir-words";
@@ -35,6 +35,6 @@ export function restoreSeed(wordShares: readonly string[][]): string {
   if (shares.length < threshold) {
     throw new Error(`Need at least ${threshold} shares to restore`);
   }
-  const entropy = reconstructSecret(shares, threshold);
+  const entropy = reconstructSecretStrict(shares, threshold);
   return bytesToMnemonic(entropy);
 }
