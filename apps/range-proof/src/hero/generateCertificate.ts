@@ -1,5 +1,5 @@
 import { PDFDocument, PDFString, StandardFonts, rgb, type PDFPage } from "pdf-lib";
-import QRCode from "qrcode";
+import { drawCanvas, encode } from "@forgesworn/qr";
 import { AGE_BANDS, type AgeProofBundle } from "./proveAge.js";
 
 async function sha256Hex(input: string): Promise<string> {
@@ -238,7 +238,7 @@ export async function generateCertificate(
   let qrCaption = "Scan to verify";
   let qrPngDataUrl: string;
   try {
-    qrPngDataUrl = await QRCode.toDataURL(verifyUrl, { width: 200, margin: 0 });
+    qrPngDataUrl = qrPng(verifyUrl, 200);
   } catch {
     let origin = "https://range-proof.forgesworn.dev";
     try {
@@ -247,7 +247,7 @@ export async function generateCertificate(
       // keep the default origin
     }
     qrCaption = "QR opens demo site";
-    qrPngDataUrl = await QRCode.toDataURL(origin, { width: 200, margin: 0 });
+    qrPngDataUrl = qrPng(origin, 200);
   }
   const qrBytes = Uint8Array.from(
     atob(qrPngDataUrl.split(",")[1] ?? ""),
@@ -284,4 +284,10 @@ export function downloadCertificate(pdf: Uint8Array, filename = "age-certificate
   link.click();
   document.body.removeChild(link);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function qrPng(text: string, width: number): string {
+  const canvas = document.createElement("canvas");
+  drawCanvas(canvas, encode(text), { width, margin: 0 });
+  return canvas.toDataURL("image/png");
 }
