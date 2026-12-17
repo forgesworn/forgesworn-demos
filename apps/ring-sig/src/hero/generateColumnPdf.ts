@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import QRCode from "qrcode";
+import { drawCanvas, encode } from "@forgesworn/qr";
 import type { SignedColumn } from "./signColumn.js";
 
 const A4 = { width: 595, height: 842 };
@@ -95,7 +95,7 @@ export async function generateColumnPdf(
     color: muted,
   });
 
-  const qrPngDataUrl = await QRCode.toDataURL(verifyUrl, { width: 240, margin: 0 });
+  const qrPngDataUrl = qrPng(verifyUrl, 240);
   const qrBytes = Uint8Array.from(
     atob(qrPngDataUrl.split(",")[1] ?? ""),
     (c) => c.charCodeAt(0),
@@ -150,4 +150,10 @@ export function downloadColumnPdf(pdf: Uint8Array, filename = "column.pdf"): voi
   link.click();
   document.body.removeChild(link);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function qrPng(text: string, width: number): string {
+  const canvas = document.createElement("canvas");
+  drawCanvas(canvas, encode(text), { width, margin: 0 });
+  return canvas.toDataURL("image/png");
 }
